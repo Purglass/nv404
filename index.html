@@ -93,7 +93,14 @@ const $ = s => document.querySelector(s);
 const P2 = n => String(n).padStart(2, '0');
 const now = () => { const d = new Date(); return `${P2(d.getHours())}:${P2(d.getMinutes())}:${P2(d.getSeconds())}`; };
 const q = new URLSearchParams(location.search);
-const FROM = (q.get('from') || '').replace(/[<>"'&]/g, '').trim().slice(0, 10);
+function dec(s) {
+  try {
+    const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder('utf-8').decode(bytes);
+  } catch (e) { return ''; }
+}
+const FROM = (dec(q.get('u') || '') || q.get('from') || '').replace(/[<>"'&]/g, '').trim().slice(0, 10);
 const ME = FROM || '新员工';
 const TABS = ['首页', '考勤', '公告', '通讯录'];
 const ICONS = ['⌂', '◷', '✉', '☰'];
