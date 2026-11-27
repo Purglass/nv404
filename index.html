@@ -153,7 +153,7 @@ function homeTab() {
   a.push(`<li>门禁系统升级：11 月 29 日 22:00-23:00 暂停识别。<span class="d">11-24</span></li>`);
   if (S.step < 1) a.push(`<li>关于 4 号楼 404 会议室封闭的通知：自 2023 年 11 月 28 日起停止预约，<b>请勿进入</b>。<span class="d">2023-11-28</span></li>`);
   return `<section class="card">
-      <div class="who"><b>${ME}</b><em>NV-88214 · 行政支持部 · 上海张江园区 4F</em></div>
+      <div class="who"><b>${S.step >= 3 ? ME : "员工 NV-88214"}</b><em>${S.step >= 3 ? "NV-88214 · " : ""}行政支持部 · 上海张江园区 4F</em></div>
       <div class="muted">2026年11月28日 星期五 · 上海</div>
       <div class="clock" id="clock">${now()}</div>
       <span class="pill ${S.step ? 'ok' : ''}">${odd ? '在职 1095 天' : S.step ? '已打卡' : '未打卡'}</span>
@@ -228,7 +228,7 @@ function render() {
     <div class="brand"><div class="mark">N</div><b>NVIDIA</b><span>英伟达（中国）· 员工服务门户</span></div>
     <div class="tabs">${TABS.map((t, i) => `<i class="${i === S.tab ? 'on' : ''}" data-tab="${i}">${t}</i>`).join('')}</div>
   </div>
-  <div class="ssoline"><span>SSO 已登录 · ${ME} · NV-88214</span><span>在线 <b>${on}</b> 人${odd ? ' · 均为离职' : ''}</span></div>
+  <div class="ssoline"><span>${S.step >= 3 ? "SSO 已登录 · " + ME + " · NV-88214" : "SSO 已登录 · NV-88214"}</span><span>在线 <b>${on}</b> 人${odd ? ' · 均为离职' : ''}</span></div>
   <main>${body}</main>
   <footer>NVIDIA 员工服务门户 v4.4.0 · IT Service Desk 分机 0404<br>
   本页面为虚构作品，与 NVIDIA 公司无关 · 仅作娱乐 <a href="javascript:;" id="snd" style="color:#76b900">🔊 声音：关</a></footer>
